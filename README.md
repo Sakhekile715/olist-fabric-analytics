@@ -89,22 +89,9 @@ returns far more than investment in making early deliveries earlier.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    SRC["Olist CSVs<br/>9 files (Kaggle)"] --> BRZ
-    subgraph FABRIC["Microsoft Fabric"]
-        BRZ["Bronze<br/>olist_bronze lakehouse<br/>Delta tables, PySpark"]
-        SLV["Silver<br/>9 staging views (dbt)"]
-        GLD["Gold<br/>5 dims, 2 facts, 2 marts<br/>49 dbt tests"]
-        BRZ -->|"SQL analytics endpoint"| SLV --> GLD
-    end
-    GLD -->|"Import"| PBI["Power BI<br/>Olist Sales Model<br/>5-page report"]
-    subgraph CI["GitHub Actions on every pull request"]
-        PR["Pull request to main"] --> LP["lint-parse<br/>sqlfluff + dbt parse"]
-        LP --> BLD["build<br/>dbt build as service principal"]
-    end
-    BLD --> CIS["ci_silver / ci_gold<br/>isolated CI schemas"]
-```
+![Olist Sales Analytics architecture on Microsoft Fabric](docs/architecture.png)
+
+<sub>Source: [docs/architecture.drawio](docs/architecture.drawio) — edit in draw.io and re-export to PNG.</sub>
 
 Medallion architecture on Microsoft Fabric.
 
